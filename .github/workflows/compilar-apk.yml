@@ -25,8 +25,9 @@ jobs:
           java-version: '17'
 
       - name: Configurar Android
-        uses: android-actions/setup-android@v3
-
+        run: |
+          set +o pipefail
+          yes | sdkmanager --licenses
       - name: Instalar SDK
         run: sdkmanager --install 'platforms;android-35' 'build-tools;35.0.0'
 
