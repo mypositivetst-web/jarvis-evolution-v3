@@ -44,6 +44,7 @@ jobs:
           test -n "$PROJECT"
           cd "$(dirname "$PROJECT")"
                     sed -i 's/android:hintTextColor/android:textColorHint/g' app/src/main/res/layout/activity_main.xml
+                    sed -i 's/setTextAllCaps/setAllCaps/g' app/src/main/java/br/com/jarvis/assistente/MainActivity.java
           gradle --no-daemon assembleDebug
 
       - name: Disponibilizar APK
