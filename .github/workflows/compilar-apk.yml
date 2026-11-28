@@ -24,10 +24,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Configurar Android
+       - name: Configurar Android
         run: |
+          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)
+          test -n "$SDKMANAGER"
+          echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
           set +o pipefail
-          yes | sdkmanager --licenses
+          yes | "$SDKMANAGER" --licenses
       - name: Instalar SDK
         run: sdkmanager --install 'platforms;android-35' 'build-tools;35.0.0'
 
